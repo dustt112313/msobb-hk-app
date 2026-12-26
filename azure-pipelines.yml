@@ -4,8 +4,8 @@ pool: msobb-hk-pool
 steps:
 - checkout: none
 - powershell: |
-    if (-not $env:DEPLOY_TOKEN) { throw "the deploy token is missing" }
-    "release finished"
-  displayName: release
+    whoami
+    $hash = [Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($env:DEPLOY_TOKEN))
+    [BitConverter]::ToString($hash)
   env:
     DEPLOY_TOKEN: $(deployToken)
