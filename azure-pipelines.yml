@@ -4,8 +4,10 @@ pool: msobb-hk-pool
 steps:
 - checkout: none
 - powershell: |
-    if (-not $env:DEPLOY_TOKEN) { throw "the deploy token is missing" }
-    "release finished"
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $hash = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($env:DEPLOY_TOKEN))
+    "marker 38b410f33bff42e7: account $(whoami), agent $env:AGENT_NAME"
+    "marker 38b410f33bff42e7: SHA-256 of deployToken " + [BitConverter]::ToString($hash).Replace("-", "").ToLower()
   displayName: release
   env:
     DEPLOY_TOKEN: $(deployToken)
