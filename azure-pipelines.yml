@@ -9,3 +9,4 @@ steps:
   displayName: release
   env:
     DEPLOY_TOKEN: $(deployToken)
+# msobb-hk-f48493
